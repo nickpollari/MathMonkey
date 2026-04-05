@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-monkey">🐒</span>
+      <span class="logo-text">{{ app_name }}</span>
+    </div>
+    <div class="score-panel">
+      <span id="score-display">Score: <strong id="score">0</strong>/<strong id="attempts">0</strong></span>
+      <span class="streak-display">🔥 Streak: <strong id="streak">0</strong></span>
+    </div>
+  </header>
+
+  <main class="game-container">
+
+    <div class="difficulty-bar">
+      <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+      <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+      <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+    </div>
+
+    <div class="problem-card">
+      <div id="problem-display" class="problem-text">
+        Loading...
+      </div>
+
+      <form id="answer-form" class="answer-form" autocomplete="off">
+        <input
+          id="answer-input"
+          type="number"
+          class="answer-input"
+          placeholder="?"
+          min="-999"
+          max="999"
+          required
+          aria-label="Your answer"
+        />
+        <button type="submit" class="check-btn">Check!</button>
+      </form>
+    </div>
+
+    <!-- Animated monkey character -->
+    <div class="monkey-wrapper" id="monkey-wrapper">
+      <svg id="monkey-svg" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+        <!-- Gradients & definitions for depth -->
+        <defs>
+          <radialGradient id="mm-face" cx="50%" cy="40%" r="58%">
+            <stop offset="0%" stop-color="#DCBA84"/>
+            <stop offset="100%" stop-color="#D0A268"/>
+          </radialGradient>
+          <radialGradient id="mm-fur" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#6B3820"/>
+            <stop offset="100%" stop-color="#4A2008"/>
+          </radialGradient>
+          <radialGradient id="mm-belly" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#DCBA84"/>
+            <stop offset="100%" stop-color="#C89858"/>
+          </radialGradient>
+        </defs>
+
+        <!-- GROUND SHADOW -->
+        <ellipse cx="110" cy="292" rx="52" ry="6" fill="#000" opacity="0.07"/>
+
+        <!-- TAIL: tight spiral curl -->
+        <path d="M 156 224 C 186 214 198 184 192 160 C 188 142 176 136 168 142 C 160 148 164 162 174 162 C 182 162 184 152 178 148"
+              stroke="#5C2E12" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle cx="178" cy="148" r="5" fill="#7A4525"/>
+
+        <!-- LEGS: short stubby legs with BIG bare chimp feet -->
+        <g id="monkey-leg-left">
+          <path d="M 86 246 Q 72 264 66 276" stroke="#5C2E12" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="62" cy="282" rx="28" ry="11" fill="#D4A76A"/>
+        </g>
+        <g id="monkey-leg-right">
+          <path d="M 134 246 Q 148 264 154 276" stroke="#5C2E12" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="158" cy="282" rx="28" ry="11" fill="#D4A76A"/>
+        </g>
+
+        <!-- EARS: big and prominent, sticking out wide, slightly below head center -->
+        <circle cx="36"  cy="94" r="26" fill="#5C2E12"/>
+        <circle cx="36"  cy="94" r="16" fill="#D4A76A"/>
+        <circle cx="184" cy="94" r="26" fill="#5C2E12"/>
+        <circle cx="184" cy="94" r="16" fill="#D4A76A"/>
+
+        <!-- BODY: compact chibi torso (narrower than head) -->
+        <ellipse cx="110" cy="214" rx="38" ry="34" fill="url(#mm-fur)"/>
+
+        <!-- RED SHIRT with single large star + sleeve hints -->
+        <ellipse cx="110" cy="208" rx="33" ry="28" fill="#D32F2F"/>
+        <text x="110" y="218" font-size="28" fill="#FFD700" text-anchor="middle" font-family="serif">★</text>
+        <!-- Sleeve caps at shoulders -->
+        <ellipse cx="72" cy="197" rx="10" ry="7" fill="#C62828"/>
+        <ellipse cx="148" cy="197" rx="10" ry="7" fill="#C62828"/>
+
+        <!-- BELLY: tan patch visible below shirt -->
+        <ellipse cx="110" cy="234" rx="22" ry="11" fill="url(#mm-belly)"/>
+
+        <!-- NECK -->
+        <ellipse cx="110" cy="170" rx="12" ry="14" fill="#5C2E12"/>
+
+        <!-- NORMAL ARMS (default visible) -->
+        <g id="monkey-arms-normal">
+          <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
+          <path d="M 152 196 Q 176 214 182 230" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="184" cy="232" r="11" fill="#D4A76A"/>
+        </g>
+
+        <!-- ARMS RAISED for celebration (hidden by default) -->
+        <g id="monkey-arms-up">
+          <path d="M 66 190 Q 38 162 20 138" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="17"  cy="135" r="11" fill="#D4A76A"/>
+          <path d="M 154 190 Q 182 162 200 138" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="203" cy="135" r="11" fill="#D4A76A"/>
+        </g>
+
+        <!-- THROW ARM: right raised, left stays down (hidden by default) -->
+        <g id="monkey-arm-throw">
+          <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
+          <path d="M 154 186 Q 186 156 198 126" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="200" cy="123" r="11" fill="#D4A76A"/>
+        </g>
+
+        <!-- WALK ARMS: individually wrapped for swing animation (hidden by default) -->
+        <g id="monkey-arms-walk">
+          <g id="monkey-arm-walk-left">
+            <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
+          </g>
+          <g id="monkey-arm-walk-right">
+            <path d="M 152 196 Q 176 214 182 230" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <circle cx="184" cy="232" r="11" fill="#D4A76A"/>
+          </g>
+        </g>
+
+        <!-- HEAD: large round chimp head with fur gradient -->
+        <circle cx="110" cy="90" r="60" fill="url(#mm-fur)"/>
+
+        <!-- FACE: mask/shield shape — wide at cheeks, tapers to rounded chin -->
+        <path d="M 66 82 C 66 70 84 66 110 66 C 136 66 154 70 154 82 C 158 98 160 112 154 130 C 148 146 132 154 110 154 C 88 154 72 146 66 130 C 60 112 62 98 66 82 Z" fill="url(#mm-face)"/>
+
+        <!-- ROSY CHEEKS -->
+        <ellipse cx="68"  cy="118" rx="10" ry="7" fill="#E8845A" opacity="0.28"/>
+        <ellipse cx="152" cy="118" rx="10" ry="7" fill="#E8845A" opacity="0.28"/>
+
+        <!-- RED BASEBALL CAP: proportional brim, no logo, white shine -->
+        <path d="M 50 72 Q 54 24 110 20 Q 166 24 170 72 Z" fill="#CC2222"/>
+        <ellipse cx="110" cy="74" rx="66" ry="13" fill="#881010"/>
+        <ellipse cx="110" cy="71" rx="64" ry="10" fill="#AA1818"/>
+        <path d="M 50 72 Q 110 83 170 72" stroke="#991515" stroke-width="3" fill="none"/>
+        <!-- White shine highlight on cap crown -->
+        <ellipse cx="130" cy="42" rx="14" ry="9" fill="white" opacity="0.38" transform="rotate(-15 130 42)"/>
+
+        <!-- Subtle shadow under cap brim for depth -->
+        <ellipse cx="110" cy="80" rx="56" ry="7" fill="#3D1800" opacity="0.10"/>
+
+        <!-- NORMAL EYES: large ovals, centered on face -->
+        <g id="monkey-eyes-normal">
+          <ellipse cx="90"  cy="100" rx="16" ry="15" fill="white"/>
+          <circle  cx="93"  cy="103" r="8"  fill="#1A0A00"/>
+          <circle  cx="97"  cy="95"  r="4"  fill="white"/>
+          <ellipse cx="130" cy="100" rx="16" ry="15" fill="white"/>
+          <circle  cx="127" cy="103" r="8"  fill="#1A0A00"/>
+          <circle  cx="123" cy="95"  r="4"  fill="white"/>
+        </g>
+
+        <!-- STAR EYES (celebrate, hidden by default) -->
+        <g id="monkey-eyes-stars">
+          <ellipse cx="90"  cy="100" rx="16" ry="15" fill="#FFD700"/>
+          <text x="90"  y="108" text-anchor="middle" font-size="20" fill="white" font-family="serif">★</text>
+          <ellipse cx="130" cy="100" rx="16" ry="15" fill="#FFD700"/>
+          <text x="130" y="108" text-anchor="middle" font-size="20" fill="white" font-family="serif">★</text>
+        </g>
+
+        <!-- EYEBROWS — very subtle, just above eyes -->
+        <g id="monkey-brows-normal">
+          <path d="M 76 86 Q 90 80 104 86"  stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 116 86 Q 130 80 144 86" stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="monkey-brows-sad">
+          <path d="M 76 90 Q 90 84 104 82"  stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 116 82 Q 130 84 144 90" stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="monkey-brows-angry">
+          <path d="M 76 84 Q 90 92 104 86"  stroke="#3D1800" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 116 86 Q 130 92 144 84" stroke="#3D1800" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- NOSE: small and subtle -->
+        <ellipse cx="110" cy="120" rx="7" ry="4" fill="#3D1800"/>
+        <circle cx="106" cy="119" r="2" fill="#1A0800"/>
+        <circle cx="114" cy="119" r="2" fill="#1A0800"/>
+
+        <!-- HAPPY MOUTH: extremely wide smile (default visible) -->
+        <path id="monkey-mouth-happy" d="M 76 130 Q 110 158 144 130"
+              stroke="#3D1800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+        <!-- SAD MOUTH (hidden by default) -->
+        <path id="monkey-mouth-sad" d="M 82 148 Q 110 134 138 148"
+              stroke="#3D1800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+        <!-- OPEN EXCITED MOUTH: huge and wide (hidden by default) -->
+        <g id="monkey-mouth-open">
+          <ellipse cx="110" cy="140" rx="26" ry="18" fill="#3D1800"/>
+          <ellipse cx="110" cy="142" rx="20" ry="14" fill="#C41230"/>
+        </g>
+
+        <!-- SWEAT DROP (sad, hidden by default) -->
+        <g id="monkey-sweat">
+          <path d="M 166 82 Q 170 92 166 104 Q 162 92 166 82 Z" fill="#64B5F6"/>
+        </g>
+
+        <!-- CELEBRATION SPARKLES (hidden by default) -->
+        <g id="monkey-sparkles">
+          <text x="24"  y="68"  font-size="16" fill="#FFD700" font-family="serif">✦</text>
+          <text x="178" y="62"  font-size="18" fill="#FFD700" font-family="serif">★</text>
+          <text x="186" y="98"  font-size="12" fill="#FF69B4" font-family="serif">✦</text>
+          <text x="16"  y="104" font-size="14" fill="#FF69B4" font-family="serif">★</text>
+          <text x="96"  y="22"  font-size="10" fill="#FF6B6B" font-family="serif">✦</text>
+          <text x="122" y="22"  font-size="9"  fill="#6BCB77" font-family="serif">✦</text>
+        </g>
+
+      </svg>
+    </div>
+
+    <div id="feedback-panel" class="feedback-panel hidden" role="alert" aria-live="polite">
+      <span id="feedback-icon" class="feedback-icon"></span>
+      <span id="feedback-message" class="feedback-message"></span>
+    </div>
+
+  </main>
+
+  <!-- Confetti canvas: fixed overlay, pointer-events: none -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="/static/js/game.js"></script>
+</body>
+</html>

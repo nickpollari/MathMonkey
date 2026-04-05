@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(poetry --version)",
+      "Bash(pip show:*)",
+      "Bash(dir \"C:\\\\Users\\\\npollari\\\\Documents\\\\MyProjects\\\\MathMonkey\")",
+      "Bash(poetry install:*)",
+      "Bash(poetry run:*)",
+      "Bash(poetry env:*)",
+      "Bash(where python:*)",
+      "Bash(python -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(python -c \"import uvicorn; print\\('uvicorn ok'\\)\")",
+      "Bash(python3 -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(/c/Users/npollari/AppData/Roaming/Python/Scripts/bin/poetry run:*)",
+      "Read(//c/Users/npollari/AppData/Local/Programs/Python/Python312/**)",
+      "Read(//c/Users/npollari/AppData/Local/Programs/Python//**)",
+      "Bash(py -c \"code=open\\('static/js/game.js',encoding='utf-8'\\).read\\(\\); lines=code.split\\('\\\\n'\\); print\\(f'{len\\(lines\\)} lines OK'\\); opens=code.count\\('{'\\)+code.count\\('\\('\\)+code.count\\('['\\); closes=code.count\\('}'\\)+code.count\\('\\)'\\)+code.count\\(']'\\); print\\(f'Opens: {opens}, Closes: {closes}'\\)\")",
+      "Bash(py -c ':*)"
+    ]
+  }
+}
