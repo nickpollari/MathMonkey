@@ -54,183 +54,332 @@
     <div class="monkey-wrapper" id="monkey-wrapper">
       <svg id="monkey-svg" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
-        <!-- Gradients & definitions for depth -->
+        <!-- Gradients & definitions for depth and shading -->
         <defs>
-          <radialGradient id="mm-face" cx="50%" cy="40%" r="58%">
-            <stop offset="0%" stop-color="#DCBA84"/>
-            <stop offset="100%" stop-color="#D0A268"/>
-          </radialGradient>
-          <radialGradient id="mm-fur" cx="50%" cy="40%" r="55%">
-            <stop offset="0%" stop-color="#6B3820"/>
-            <stop offset="100%" stop-color="#4A2008"/>
-          </radialGradient>
-          <radialGradient id="mm-belly" cx="50%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#DCBA84"/>
+          <radialGradient id="mm-face" cx="50%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="#EBCA98"/>
             <stop offset="100%" stop-color="#C89858"/>
+          </radialGradient>
+          <radialGradient id="mm-muzzle" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#F1D4A4"/>
+            <stop offset="100%" stop-color="#BE8848"/>
+          </radialGradient>
+          <radialGradient id="mm-fur" cx="50%" cy="35%" r="62%">
+            <stop offset="0%" stop-color="#6B3820"/>
+            <stop offset="100%" stop-color="#3A1806"/>
+          </radialGradient>
+          <linearGradient id="mm-muscle" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"  stop-color="#6B3820"/>
+            <stop offset="55%" stop-color="#4A2008"/>
+            <stop offset="100%" stop-color="#2B0E00"/>
+          </linearGradient>
+          <linearGradient id="mm-arm" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"  stop-color="#6B3820"/>
+            <stop offset="50%" stop-color="#4A2008"/>
+            <stop offset="100%" stop-color="#2B0E00"/>
+          </linearGradient>
+          <radialGradient id="mm-belly" cx="50%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#EBCA98"/>
+            <stop offset="100%" stop-color="#B0834A"/>
+          </radialGradient>
+          <linearGradient id="mm-shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"  stop-color="#EA3A3A"/>
+            <stop offset="100%" stop-color="#A81414"/>
+          </linearGradient>
+          <linearGradient id="mm-cap" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"  stop-color="#E83030"/>
+            <stop offset="100%" stop-color="#A81010"/>
+          </linearGradient>
+          <radialGradient id="mm-cap-shine" cx="38%" cy="25%" r="55%">
+            <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="0.55"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="mm-paw" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#EBCA98"/>
+            <stop offset="100%" stop-color="#A27238"/>
+          </radialGradient>
+          <radialGradient id="mm-ear-inner" cx="50%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#E8845A"/>
+            <stop offset="100%" stop-color="#8A3830"/>
           </radialGradient>
         </defs>
 
         <!-- GROUND SHADOW -->
-        <ellipse cx="110" cy="292" rx="52" ry="6" fill="#000" opacity="0.07"/>
+        <ellipse cx="110" cy="294" rx="62" ry="6" fill="#000" opacity="0.14"/>
 
-        <!-- TAIL: tight spiral curl -->
-        <path d="M 156 224 C 186 214 198 184 192 160 C 188 142 176 136 168 142 C 160 148 164 162 174 162 C 182 162 184 152 178 148"
-              stroke="#5C2E12" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <circle cx="178" cy="148" r="5" fill="#7A4525"/>
+        <!-- TAIL: thick curled tail with fur hatching (behind body) -->
+        <path d="M 150 232 C 190 220 206 186 198 154 C 192 132 172 126 160 138 C 150 150 158 168 172 164 C 184 160 186 146 176 142"
+              stroke="#3A1806" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M 150 232 C 190 220 206 186 198 154 C 192 132 172 126 160 138 C 150 150 158 168 172 164 C 184 160 186 146 176 142"
+              stroke="#6B3820" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M 160 226 Q 164 222 168 220" stroke="#2B0E00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 184 208 Q 188 206 190 202" stroke="#2B0E00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 198 176 Q 200 174 201 170" stroke="#2B0E00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="176" cy="142" r="5" fill="#8A5030"/>
 
-        <!-- LEGS: short stubby legs with BIG bare chimp feet -->
+        <!-- LEGS: bent, muscular thighs with proper feet and toes -->
         <g id="monkey-leg-left">
-          <path d="M 86 246 Q 72 264 66 276" stroke="#5C2E12" stroke-width="16" fill="none" stroke-linecap="round"/>
-          <ellipse cx="62" cy="282" rx="28" ry="11" fill="#D4A76A"/>
+          <path d="M 86 246 Q 74 262 60 278"
+                stroke="url(#mm-muscle)" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <circle cx="74" cy="262" r="3.5" fill="#2B0E00" opacity="0.55"/>
+          <!-- Foot -->
+          <path d="M 36 286 Q 34 276 46 272 Q 68 270 82 280 Q 80 292 70 294 Q 52 294 38 292 Q 34 290 36 286 Z"
+                fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <!-- Toes -->
+          <circle cx="44" cy="284" r="2.8" fill="#8A5030"/>
+          <circle cx="52" cy="282" r="2.8" fill="#8A5030"/>
+          <circle cx="60" cy="281" r="2.8" fill="#8A5030"/>
+          <circle cx="68" cy="282" r="2.8" fill="#8A5030"/>
         </g>
         <g id="monkey-leg-right">
-          <path d="M 134 246 Q 148 264 154 276" stroke="#5C2E12" stroke-width="16" fill="none" stroke-linecap="round"/>
-          <ellipse cx="158" cy="282" rx="28" ry="11" fill="#D4A76A"/>
+          <path d="M 134 246 Q 146 262 160 278"
+                stroke="url(#mm-muscle)" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <circle cx="146" cy="262" r="3.5" fill="#2B0E00" opacity="0.55"/>
+          <path d="M 184 286 Q 186 276 174 272 Q 152 270 138 280 Q 140 292 150 294 Q 168 294 182 292 Q 186 290 184 286 Z"
+                fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="176" cy="284" r="2.8" fill="#8A5030"/>
+          <circle cx="168" cy="282" r="2.8" fill="#8A5030"/>
+          <circle cx="160" cy="281" r="2.8" fill="#8A5030"/>
+          <circle cx="152" cy="282" r="2.8" fill="#8A5030"/>
         </g>
 
-        <!-- EARS: big and prominent, sticking out wide, slightly below head center -->
-        <circle cx="36"  cy="94" r="26" fill="#5C2E12"/>
-        <circle cx="36"  cy="94" r="16" fill="#D4A76A"/>
-        <circle cx="184" cy="94" r="26" fill="#5C2E12"/>
-        <circle cx="184" cy="94" r="16" fill="#D4A76A"/>
+        <!-- EARS: prominent but anatomical, with inner pink cup (behind head) -->
+        <g>
+          <ellipse cx="42"  cy="94" rx="18" ry="20" fill="#2B0E00"/>
+          <ellipse cx="42"  cy="94" rx="15" ry="17" fill="url(#mm-fur)"/>
+          <ellipse cx="44"  cy="96" rx="9"  ry="12" fill="url(#mm-ear-inner)"/>
+          <ellipse cx="45"  cy="98" rx="4"  ry="6"  fill="#5C2820" opacity="0.65"/>
+          <ellipse cx="178" cy="94" rx="18" ry="20" fill="#2B0E00"/>
+          <ellipse cx="178" cy="94" rx="15" ry="17" fill="url(#mm-fur)"/>
+          <ellipse cx="176" cy="96" rx="9"  ry="12" fill="url(#mm-ear-inner)"/>
+          <ellipse cx="175" cy="98" rx="4"  ry="6"  fill="#5C2820" opacity="0.65"/>
+        </g>
 
-        <!-- BODY: compact chibi torso (narrower than head) -->
-        <ellipse cx="110" cy="214" rx="38" ry="34" fill="url(#mm-fur)"/>
+        <!-- TORSO: barrel chest with muscular shading -->
+        <path d="M 58 184 Q 48 214 62 252 Q 78 260 110 260 Q 142 260 158 252 Q 172 214 162 184 Q 146 168 110 168 Q 74 168 58 184 Z"
+              fill="url(#mm-muscle)"/>
+        <!-- Shoulder rounding hints -->
+        <ellipse cx="66"  cy="188" rx="12" ry="10" fill="#2B0E00" opacity="0.45"/>
+        <ellipse cx="154" cy="188" rx="12" ry="10" fill="#2B0E00" opacity="0.45"/>
+        <!-- Chest fur seam down the middle -->
+        <path d="M 110 176 Q 112 200 110 238" stroke="#2B0E00" stroke-width="1.2" fill="none" opacity="0.4"/>
 
-        <!-- RED SHIRT with single large star + sleeve hints -->
-        <ellipse cx="110" cy="208" rx="33" ry="28" fill="#D32F2F"/>
-        <text x="110" y="218" font-size="28" fill="#FFD700" text-anchor="middle" font-family="serif">★</text>
-        <!-- Sleeve caps at shoulders -->
-        <ellipse cx="72" cy="197" rx="10" ry="7" fill="#C62828"/>
-        <ellipse cx="148" cy="197" rx="10" ry="7" fill="#C62828"/>
+        <!-- RED SHIRT: follows chest silhouette with crew neckline and shoulder seams -->
+        <path d="M 66 192 Q 58 220 68 252 Q 84 258 110 258 Q 136 258 152 252 Q 162 220 154 192 Q 140 182 128 180 Q 122 190 110 190 Q 98 190 92 180 Q 80 182 66 192 Z"
+              fill="url(#mm-shirt)"/>
+        <!-- Collar shadow -->
+        <path d="M 92 182 Q 110 192 128 182 Q 124 188 110 189 Q 96 188 92 182 Z"
+              fill="#7A1010" opacity="0.6"/>
+        <!-- Shoulder seams -->
+        <path d="M 72 200 Q 82 194 96 194" stroke="#7A1010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 148 200 Q 138 194 124 194" stroke="#7A1010" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Side shadow for depth -->
+        <path d="M 66 210 Q 60 228 70 248" stroke="#7A1010" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <path d="M 154 210 Q 160 228 150 248" stroke="#7A1010" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Chest star (proper polygon, not text) -->
+        <polygon points="110,204 116,220 133,220 119,230 125,246 110,236 95,246 101,230 87,220 104,220"
+                 fill="#FFD700" stroke="#C89410" stroke-width="1.2" stroke-linejoin="round"/>
 
-        <!-- BELLY: tan patch visible below shirt -->
-        <ellipse cx="110" cy="234" rx="22" ry="11" fill="url(#mm-belly)"/>
+        <!-- BELLY: tan patch visible below shirt hem -->
+        <ellipse cx="110" cy="258" rx="22" ry="5" fill="url(#mm-belly)"/>
 
-        <!-- NECK -->
-        <ellipse cx="110" cy="170" rx="12" ry="14" fill="#5C2E12"/>
+        <!-- NECK: thick short neck peeking above collar -->
+        <path d="M 94 168 Q 110 178 126 168 Q 128 156 110 152 Q 92 156 94 168 Z" fill="#3A1806"/>
+        <path d="M 98 168 Q 110 176 122 168" stroke="#2B0E00" stroke-width="1" fill="none" opacity="0.5"/>
 
-        <!-- NORMAL ARMS (default visible) -->
+        <!-- NORMAL ARMS: two-segment articulated arms with fists (default visible) -->
         <g id="monkey-arms-normal">
-          <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
-          <path d="M 152 196 Q 176 214 182 230" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="184" cy="232" r="11" fill="#D4A76A"/>
+          <!-- Left arm: shoulder(68,196) -> elbow(52,218) -> wrist(40,232) -->
+          <path d="M 68 196 Q 58 206 52 218" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 52 218 Q 46 226 40 232" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="218" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <!-- Left fist -->
+          <ellipse cx="36" cy="232" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="44" cy="228" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 28 230 Q 36 226 44 230" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Right arm: shoulder(152,196) -> elbow(168,218) -> wrist(180,232) -->
+          <path d="M 152 196 Q 162 206 168 218" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 168 218 Q 174 226 180 232" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="168" cy="218" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <!-- Right fist -->
+          <ellipse cx="184" cy="232" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="176" cy="228" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 192 230 Q 184 226 176 230" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
         </g>
 
         <!-- ARMS RAISED for celebration (hidden by default) -->
         <g id="monkey-arms-up">
-          <path d="M 66 190 Q 38 162 20 138" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="17"  cy="135" r="11" fill="#D4A76A"/>
-          <path d="M 154 190 Q 182 162 200 138" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="203" cy="135" r="11" fill="#D4A76A"/>
+          <!-- Left arm up: shoulder(68,190) -> elbow(42,160) -> fist(20,136) -->
+          <path d="M 68 190 Q 52 176 42 160" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 42 160 Q 30 148 20 136" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="42" cy="160" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <ellipse cx="17" cy="135" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="10" cy="128" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 8 136 Q 17 132 26 136" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Right arm up: shoulder(152,190) -> elbow(178,160) -> fist(200,136) -->
+          <path d="M 152 190 Q 168 176 178 160" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 178 160 Q 190 148 200 136" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="178" cy="160" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <ellipse cx="203" cy="135" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="210" cy="128" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 212 136 Q 203 132 194 136" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
         </g>
 
-        <!-- THROW ARM: right raised, left stays down (hidden by default) -->
+        <!-- THROW ARM: right raised above head, left stays down (hidden by default) -->
         <g id="monkey-arm-throw">
-          <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
-          <path d="M 154 186 Q 186 156 198 126" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <circle cx="200" cy="123" r="11" fill="#D4A76A"/>
+          <!-- Left arm hangs normal -->
+          <path d="M 68 196 Q 58 206 52 218" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 52 218 Q 46 226 40 232" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="218" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <ellipse cx="36" cy="232" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="44" cy="228" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 28 230 Q 36 226 44 230" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Right arm drawn back for throw: shoulder(152,186) -> elbow(180,152) -> fist(200,124) -->
+          <path d="M 154 186 Q 170 170 180 152" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M 180 152 Q 192 138 200 124" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="180" cy="152" r="2.5" fill="#2B0E00" opacity="0.6"/>
+          <ellipse cx="200" cy="123" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+          <circle cx="207" cy="116" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
+          <path d="M 209 124 Q 200 120 191 124" stroke="#7A4525" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.7"/>
         </g>
 
         <!-- WALK ARMS: individually wrapped for swing animation (hidden by default) -->
         <g id="monkey-arms-walk">
           <g id="monkey-arm-walk-left">
-            <path d="M 68 196 Q 44 214 38 230"  stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-            <circle cx="36"  cy="232" r="11" fill="#D4A76A"/>
+            <path d="M 68 196 Q 58 206 52 218" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M 52 218 Q 46 226 40 232" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <ellipse cx="36" cy="232" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+            <circle cx="44" cy="228" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
           </g>
           <g id="monkey-arm-walk-right">
-            <path d="M 152 196 Q 176 214 182 230" stroke="#5C2E12" stroke-width="14" fill="none" stroke-linecap="round"/>
-            <circle cx="184" cy="232" r="11" fill="#D4A76A"/>
+            <path d="M 152 196 Q 162 206 168 218" stroke="url(#mm-arm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M 168 218 Q 174 226 180 232" stroke="url(#mm-arm)" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <ellipse cx="184" cy="232" rx="11" ry="9" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1.2"/>
+            <circle cx="176" cy="228" r="3.5" fill="url(#mm-paw)" stroke="#7A4525" stroke-width="1"/>
           </g>
         </g>
 
-        <!-- HEAD: large round chimp head with fur gradient -->
-        <circle cx="110" cy="90" r="60" fill="url(#mm-fur)"/>
+        <!-- HEAD SKULL: ovoid, taller than wide, narrowing at jaw -->
+        <path d="M 52 72 Q 50 30 110 22 Q 170 30 168 72 Q 172 110 158 138 Q 140 160 110 160 Q 80 160 62 138 Q 48 110 52 72 Z"
+              fill="url(#mm-fur)"/>
 
-        <!-- FACE: mask/shield shape — wide at cheeks, tapers to rounded chin -->
-        <path d="M 66 82 C 66 70 84 66 110 66 C 136 66 154 70 154 82 C 158 98 160 112 154 130 C 148 146 132 154 110 154 C 88 154 72 146 66 130 C 60 112 62 98 66 82 Z" fill="url(#mm-face)"/>
+        <!-- FACE MASK: heart/shield covering the lower face -->
+        <path d="M 62 80 Q 60 66 78 62 Q 94 58 110 60 Q 126 58 142 62 Q 160 66 158 80 Q 164 98 158 116 Q 162 134 142 150 Q 124 158 110 158 Q 96 158 78 150 Q 58 134 62 116 Q 56 98 62 80 Z"
+              fill="url(#mm-face)"/>
+
+        <!-- MUZZLE: rounded protruding snout in lower face -->
+        <ellipse cx="110" cy="130" rx="32" ry="18" fill="url(#mm-muzzle)" stroke="#9C7038" stroke-width="1.3"/>
+        <!-- Muzzle shadow underneath for roundness -->
+        <path d="M 82 140 Q 110 152 138 140" stroke="#8A5030" stroke-width="1.2" fill="none" opacity="0.5"/>
+        <!-- Upper muzzle highlight -->
+        <path d="M 86 120 Q 110 116 134 120" stroke="#F1D4A4" stroke-width="1.5" fill="none" opacity="0.6" stroke-linecap="round"/>
+
+        <!-- BROW RIDGE: dark bar of fur above eyes -->
+        <path d="M 66 84 Q 110 78 154 84 Q 158 94 154 98 Q 110 92 66 98 Q 62 94 66 84 Z"
+              fill="#3A1806" opacity="0.75"/>
+        <!-- Cast shadow under brow ridge -->
+        <path d="M 68 100 Q 110 96 152 100" stroke="#2B0E00" stroke-width="1.2" fill="none" opacity="0.5"/>
 
         <!-- ROSY CHEEKS -->
-        <ellipse cx="68"  cy="118" rx="10" ry="7" fill="#E8845A" opacity="0.28"/>
-        <ellipse cx="152" cy="118" rx="10" ry="7" fill="#E8845A" opacity="0.28"/>
+        <ellipse cx="72"  cy="126" rx="9" ry="6" fill="#E8845A" opacity="0.32"/>
+        <ellipse cx="148" cy="126" rx="9" ry="6" fill="#E8845A" opacity="0.32"/>
 
-        <!-- RED BASEBALL CAP: proportional brim, no logo, white shine -->
-        <path d="M 50 72 Q 54 24 110 20 Q 166 24 170 72 Z" fill="#CC2222"/>
-        <ellipse cx="110" cy="74" rx="66" ry="13" fill="#881010"/>
-        <ellipse cx="110" cy="71" rx="64" ry="10" fill="#AA1818"/>
-        <path d="M 50 72 Q 110 83 170 72" stroke="#991515" stroke-width="3" fill="none"/>
-        <!-- White shine highlight on cap crown -->
-        <ellipse cx="130" cy="42" rx="14" ry="9" fill="white" opacity="0.38" transform="rotate(-15 130 42)"/>
+        <!-- RED BASEBALL CAP: crown, brim, band, shine, yellow star logo -->
+        <path d="M 46 72 Q 46 16 110 12 Q 174 16 174 72 Q 158 62 110 60 Q 62 62 46 72 Z"
+              fill="url(#mm-cap)"/>
+        <!-- Cap shine overlay -->
+        <path d="M 46 72 Q 46 16 110 12 Q 174 16 174 72 Q 158 62 110 60 Q 62 62 46 72 Z"
+              fill="url(#mm-cap-shine)"/>
+        <!-- Cap brim (protrudes forward) -->
+        <path d="M 34 74 Q 54 86 110 88 Q 166 86 186 74 Q 182 66 110 62 Q 38 66 34 74 Z"
+              fill="#881010"/>
+        <!-- Brim top highlight -->
+        <ellipse cx="110" cy="72" rx="64" ry="4" fill="#B21818" opacity="0.85"/>
+        <!-- Cap band stripe -->
+        <path d="M 50 68 Q 110 62 170 68" stroke="#7A1010" stroke-width="2" fill="none"/>
+        <!-- Front yellow star logo -->
+        <polygon points="110,28 114,38 124,38 116,44 120,54 110,48 100,54 104,44 96,38 106,38"
+                 fill="#FFD700" stroke="#C89410" stroke-width="0.8" stroke-linejoin="round"/>
 
-        <!-- Subtle shadow under cap brim for depth -->
-        <ellipse cx="110" cy="80" rx="56" ry="7" fill="#3D1800" opacity="0.10"/>
+        <!-- Subtle shadow cast by cap brim onto forehead -->
+        <ellipse cx="110" cy="88" rx="54" ry="4" fill="#2B0E00" opacity="0.28"/>
 
-        <!-- NORMAL EYES: large ovals, centered on face -->
+        <!-- NORMAL EYES: almond shaped whites, iris + pupil + highlight + lid crease -->
         <g id="monkey-eyes-normal">
-          <ellipse cx="90"  cy="100" rx="16" ry="15" fill="white"/>
-          <circle  cx="93"  cy="103" r="8"  fill="#1A0A00"/>
-          <circle  cx="97"  cy="95"  r="4"  fill="white"/>
-          <ellipse cx="130" cy="100" rx="16" ry="15" fill="white"/>
-          <circle  cx="127" cy="103" r="8"  fill="#1A0A00"/>
-          <circle  cx="123" cy="95"  r="4"  fill="white"/>
+          <path d="M 76 104 Q 90 94 104 104 Q 90 114 76 104 Z" fill="white"/>
+          <circle cx="92" cy="104" r="6.5" fill="#3D1800"/>
+          <circle cx="92" cy="104" r="4"   fill="#1A0A00"/>
+          <circle cx="94" cy="101" r="1.8" fill="white"/>
+          <path d="M 76 100 Q 90 92 104 100" stroke="#2B0E00" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+          <path d="M 116 104 Q 130 94 144 104 Q 130 114 116 104 Z" fill="white"/>
+          <circle cx="128" cy="104" r="6.5" fill="#3D1800"/>
+          <circle cx="128" cy="104" r="4"   fill="#1A0A00"/>
+          <circle cx="126" cy="101" r="1.8" fill="white"/>
+          <path d="M 116 100 Q 130 92 144 100" stroke="#2B0E00" stroke-width="1.8" fill="none" stroke-linecap="round"/>
         </g>
 
         <!-- STAR EYES (celebrate, hidden by default) -->
         <g id="monkey-eyes-stars">
-          <ellipse cx="90"  cy="100" rx="16" ry="15" fill="#FFD700"/>
-          <text x="90"  y="108" text-anchor="middle" font-size="20" fill="white" font-family="serif">★</text>
-          <ellipse cx="130" cy="100" rx="16" ry="15" fill="#FFD700"/>
-          <text x="130" y="108" text-anchor="middle" font-size="20" fill="white" font-family="serif">★</text>
+          <ellipse cx="92"  cy="104" rx="14" ry="10" fill="#FFD700"/>
+          <polygon points="92,96 94,102 100,102 95,106 97,112 92,108 87,112 89,106 84,102 90,102" fill="white"/>
+          <ellipse cx="128" cy="104" rx="14" ry="10" fill="#FFD700"/>
+          <polygon points="128,96 130,102 136,102 131,106 133,112 128,108 123,112 125,106 120,102 126,102" fill="white"/>
         </g>
 
-        <!-- EYEBROWS — very subtle, just above eyes -->
+        <!-- EYEBROWS -->
         <g id="monkey-brows-normal">
-          <path d="M 76 86 Q 90 80 104 86"  stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M 116 86 Q 130 80 144 86" stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 74 90 Q 90 84 106 90"  stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M 114 90 Q 130 84 146 90" stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </g>
         <g id="monkey-brows-sad">
-          <path d="M 76 90 Q 90 84 104 82"  stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M 116 82 Q 130 84 144 90" stroke="#3D1800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 74 94 Q 90 88 106 82"  stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M 114 82 Q 130 88 146 94" stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </g>
         <g id="monkey-brows-angry">
-          <path d="M 76 84 Q 90 92 104 86"  stroke="#3D1800" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M 116 86 Q 130 92 144 84" stroke="#3D1800" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 72 84 Q 90 96 106 92"  stroke="#2B0E00" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M 114 92 Q 130 96 148 84" stroke="#2B0E00" stroke-width="4" fill="none" stroke-linecap="round"/>
         </g>
 
-        <!-- NOSE: small and subtle -->
-        <ellipse cx="110" cy="120" rx="7" ry="4" fill="#3D1800"/>
-        <circle cx="106" cy="119" r="2" fill="#1A0800"/>
-        <circle cx="114" cy="119" r="2" fill="#1A0800"/>
+        <!-- NOSE: on top of muzzle, rounded triangle with highlight -->
+        <path d="M 104 116 Q 110 112 116 116 Q 118 122 110 124 Q 102 122 104 116 Z" fill="#2B0E00"/>
+        <circle cx="107" cy="119" r="1.4" fill="#1A0800"/>
+        <circle cx="113" cy="119" r="1.4" fill="#1A0800"/>
+        <circle cx="108" cy="114" r="1.1" fill="#7A4525" opacity="0.85"/>
 
-        <!-- HAPPY MOUTH: extremely wide smile (default visible) -->
-        <path id="monkey-mouth-happy" d="M 76 130 Q 110 158 144 130"
-              stroke="#3D1800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- HAPPY MOUTH: upward arc around muzzle (default visible) -->
+        <path id="monkey-mouth-happy" d="M 88 134 Q 110 150 132 134"
+              stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 
         <!-- SAD MOUTH (hidden by default) -->
-        <path id="monkey-mouth-sad" d="M 82 148 Q 110 134 138 148"
-              stroke="#3D1800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path id="monkey-mouth-sad" d="M 90 146 Q 110 134 130 146"
+              stroke="#2B0E00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 
-        <!-- OPEN EXCITED MOUTH: huge and wide (hidden by default) -->
+        <!-- OPEN EXCITED MOUTH (hidden by default) -->
         <g id="monkey-mouth-open">
-          <ellipse cx="110" cy="140" rx="26" ry="18" fill="#3D1800"/>
-          <ellipse cx="110" cy="142" rx="20" ry="14" fill="#C41230"/>
+          <ellipse cx="110" cy="140" rx="22" ry="14" fill="#2B0E00"/>
+          <ellipse cx="110" cy="142" rx="17" ry="10" fill="#C41230"/>
+          <path d="M 96 132 Q 110 136 124 132" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/>
         </g>
 
         <!-- SWEAT DROP (sad, hidden by default) -->
         <g id="monkey-sweat">
           <path d="M 166 82 Q 170 92 166 104 Q 162 92 166 82 Z" fill="#64B5F6"/>
+          <circle cx="165" cy="88" r="1.1" fill="white" opacity="0.85"/>
         </g>
 
         <!-- CELEBRATION SPARKLES (hidden by default) -->
         <g id="monkey-sparkles">
-          <text x="24"  y="68"  font-size="16" fill="#FFD700" font-family="serif">✦</text>
-          <text x="178" y="62"  font-size="18" fill="#FFD700" font-family="serif">★</text>
-          <text x="186" y="98"  font-size="12" fill="#FF69B4" font-family="serif">✦</text>
-          <text x="16"  y="104" font-size="14" fill="#FF69B4" font-family="serif">★</text>
-          <text x="96"  y="22"  font-size="10" fill="#FF6B6B" font-family="serif">✦</text>
-          <text x="122" y="22"  font-size="9"  fill="#6BCB77" font-family="serif">✦</text>
+          <text x="22"  y="64"  font-size="18" fill="#FFD700" font-family="serif">✦</text>
+          <text x="180" y="58"  font-size="20" fill="#FFD700" font-family="serif">★</text>
+          <text x="192" y="102" font-size="14" fill="#FF69B4" font-family="serif">✦</text>
+          <text x="12"  y="104" font-size="16" fill="#FF69B4" font-family="serif">★</text>
+          <text x="92"  y="16"  font-size="12" fill="#FF6B6B" font-family="serif">✦</text>
+          <text x="126" y="16"  font-size="11" fill="#6BCB77" font-family="serif">✦</text>
         </g>
 
       </svg>
